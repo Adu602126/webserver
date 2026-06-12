@@ -1,15 +1,906 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Instagram Reel Clone</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aditya — Cyberhacker | BTech CSE Student | Cybersecurity & AI Enthusiast from Gwalior, India">
+    <meta name="keywords" content="Aditya, Cyberhacker, Cybersecurity, Pentesting, BTech CSE, Amity University Gwalior">
+    <title>ADITYA | CYBERHACKER</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0a0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='3' fill='none' stroke='%23ff6b00' stroke-width='1'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-weight='900' font-size='18' fill='%23ff6b00'%3EA%3C/text%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23ff6b00' stroke-width='0.5' opacity='0.3'/%3E%3C/svg%3E">
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ADITYA | CYBERHACKER">
+    <meta property="og:description" content="BTech CSE Student | Cybersecurity Enthusiast | AI Explorer — Gwalior, India">
+    <meta property="og:image" content="ironman.png">
+    <meta property="og:url" content="https://aditya-adi.github.io">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ADITYA | CYBERHACKER">
+    <meta name="twitter:description" content="BTech CSE Student | Cybersecurity Enthusiast | AI Explorer">
+    <meta name="twitter:image" content="ironman.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js + GLTF Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-
 <body>
-    <div id="root"></div>
-    <script type="module" src="src/main.tsx"></script>
-</body>
 
+    <!-- ═══════════════════════════════════════
+         CINEMATIC BOOT SCREEN
+    ═══════════════════════════════════════ -->
+    <div id="bootScreen" class="boot-screen">
+        <div class="boot-inner">
+            <div class="boot-logo">
+                <span class="boot-logo-adi">ADI</span><span class="boot-logo-sep">/</span><span class="boot-logo-sys">SYS</span>
+            </div>
+            <div class="boot-title">INITIALIZING SYSTEM</div>
+            <div class="boot-log" id="bootLog"></div>
+            <div class="boot-bar-wrap"><div class="boot-bar" id="bootBar"></div></div>
+            <div class="boot-pct" id="bootPct">0%</div>
+            <div class="boot-tagline">CYBERHACKER — MARK I &nbsp;&nbsp; [ ADI-X47 ]</div>
+        </div>
+        <div class="boot-corner tl"></div>
+        <div class="boot-corner tr"></div>
+        <div class="boot-corner bl"></div>
+        <div class="boot-corner br"></div>
+    </div>
+
+    <!-- Top Page Progress Bar -->
+    <div id="topProgressBar" class="top-progress-bar"></div>
+
+    <!-- Noise + Scanlines -->
+    <div class="noise-overlay"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ═══════════════════════════════════════
+         NAVIGATION — STARK / INDUSTRIES style
+    ═══════════════════════════════════════ -->
+    <nav class="stark-nav" id="mainNav">
+        <div class="nav-left">
+            <div class="nav-logo">
+                <span class="logo-stark">ADI</span>
+                <span class="logo-sep">/</span>
+                <span class="logo-sys">SYS</span>
+            </div>
+            <div class="nav-status-bar">
+                <span class="ns-label">SYSTEMS</span>
+                <span class="ns-sep">·</span>
+                <span class="ns-val green">ONLINE</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <span class="nav-center-text">CYBERHACKER ARCHIVE</span>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#skills" class="nav-link">ARSENAL</a>
+                <a href="#projects" class="nav-link">PROJECTS</a>
+                <a href="#certifications" class="nav-link">CERTS</a>
+                <a href="#education" class="nav-link">TRAINING</a>
+                <a href="#contact" class="nav-link">CONTACT</a>
+            </div>
+            <a href="#contact" class="nav-engage-btn">ENGAGE →</a>
+            <button class="hamburger" id="hamburger" aria-label="menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-link">HOME</a>
+        <a href="#about" class="mobile-link">ABOUT</a>
+        <a href="#skills" class="mobile-link">ARSENAL</a>
+        <a href="#projects" class="mobile-link">PROJECTS</a>
+        <a href="#certifications" class="mobile-link">CERTIFICATIONS</a>
+        <a href="#education" class="mobile-link">TRAINING</a>
+        <a href="#contact" class="mobile-link">CONTACT</a>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 01 — HERO (cinematic)
+    ═══════════════════════════════════════ -->
+    <section id="home" class="section hero-section">
+
+        <!-- 3D Model Canvas -->
+        <div class="hero-3d-wrap" id="hero3dWrap">
+            <!-- Three.js canvas is injected here by script.js -->
+            <div class="h3d-corner tl"></div>
+            <div class="h3d-corner tr"></div>
+            <div class="h3d-corner bl"></div>
+            <div class="h3d-corner br"></div>
+            <!-- HUD orbit rings -->
+            <div class="hud-orbit orbit1"></div>
+            <div class="hud-orbit orbit2"></div>
+            <div class="hud-orbit orbit3"></div>
+            <!-- Scan sweep -->
+            <div class="hud-scan-sweep"></div>
+            <!-- Loading state -->
+            <div class="model-loading" id="modelLoading">
+                <div class="ml-ring"></div>
+                <div class="ml-text">LOADING 3D ASSET...</div>
+                <div class="ml-bar-wrap"><div class="ml-bar" id="loadBar"></div></div>
+            </div>
+            <!-- Data readout -->
+            <div class="im-data-overlay">
+                <div class="im-data-line">UNIT: <span class="orange">ADITYA_ADI</span></div>
+                <div class="im-data-line">STATUS: <span class="green">ONLINE</span></div>
+                <div class="im-data-line">MODE: <span class="orange">STEALTH</span></div>
+            </div>
+        </div>
+
+        <!-- Top HUD strips -->
+        <div class="hud-strip top-strip">
+            <div class="strip-left">
+                <span class="strip-tag">[ SYS_ID: ADI-X47 ]</span>
+                <span class="strip-dot"></span>
+                <span class="strip-tag">STEALTH: <span class="gold">ACTIVE</span></span>
+            </div>
+            <div class="strip-right">
+                <span class="strip-tag">ARC OUTPUT: <span class="gold">3.4 GJ/s</span></span>
+                <span class="strip-dot"></span>
+                <span class="strip-tag" id="liveTime"></span>
+            </div>
+        </div>
+
+        <!-- Main hero content -->
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">// INITIATING SEQUENCE</span>
+                <span class="eyebrow-line"></span>
+            </div>
+            <h1 class="hero-title">
+                <span class="ht-line1">I AM</span>
+                <span class="ht-line2 gold glitch-text" data-text="ADITYA">ADITYA</span>
+            </h1>
+            <div class="hero-subtitle">
+                <span id="typedTitle"></span><span class="typed-cursor">|</span>
+            </div>
+            <p class="hero-desc">
+                BTech CSE Student &nbsp;·&nbsp; Cybersecurity Enthusiast &nbsp;·&nbsp; AI Explorer<br>
+                <span class="hero-quote">"Always curious. Always learning."</span>
+            </p>
+            <div class="hero-ctas">
+                <a href="#about" class="btn-stark primary" id="btn-explore">
+                    OPEN SYSTEM ARCHIVE →
+                </a>
+                <a href="mailto:aditya06.kv@gmail.com" class="btn-stark secondary" id="btn-contact">
+                    OPEN CHANNEL
+                </a>
+                <a href="Aditya_CV.pdf" download class="btn-stark secondary cv-btn" id="btn-cv">
+                    ⬇ DOWNLOAD CV
+                </a>
+            </div>
+            <!-- Social proof bar -->
+            <div class="hero-social-bar">
+                <a href="https://github.com/aditya-adi" target="_blank" class="hsb-item" title="GitHub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub
+                </a>
+                <span class="hsb-sep">·</span>
+                <a href="https://tryhackme.com/p/adityaadi" target="_blank" class="hsb-item" title="TryHackMe">
+                    🛡️ TryHackMe
+                </a>
+                <span class="hsb-sep">·</span>
+                <a href="https://instagram.com/adityaa_a5" target="_blank" class="hsb-item" title="Instagram">
+                    📸 @adityaa_a5
+                </a>
+                <span class="hsb-sep">·</span>
+                <span class="hsb-item hsb-loc">📍 Gwalior, IN</span>
+            </div>
+        </div>
+
+        <!-- Right telemetry panel -->
+        <div class="telemetry-panel right-panel">
+            <div class="tp-header">[ DIAGNOSTICS — LIVE ]</div>
+            <div class="tp-row">
+                <span class="tp-label">SUIT INTEGRITY</span>
+                <span class="tp-val gold">99.2%</span>
+            </div>
+            <div class="tp-bar-wrap"><div class="tp-bar" style="width:99.2%"></div></div>
+            <div class="tp-row">
+                <span class="tp-label">STEALTH MODE</span>
+                <span class="tp-val green">ACTIVE</span>
+            </div>
+            <div class="tp-bar-wrap"><div class="tp-bar green-bar" style="width:90%"></div></div>
+            <div class="tp-row">
+                <span class="tp-label">THREAT LEVEL</span>
+                <span class="tp-val red">LEVEL 0</span>
+            </div>
+            <div class="tp-bar-wrap"><div class="tp-bar red-bar" style="width:5%"></div></div>
+            <div class="tp-row">
+                <span class="tp-label">MISSION STATUS</span>
+                <span class="tp-val gold">LEARNING</span>
+            </div>
+            <div class="tp-divider"></div>
+            <div class="tp-row">
+                <span class="tp-label">LOC</span>
+                <span class="tp-val">GWALIOR, IN</span>
+            </div>
+            <div class="tp-row">
+                <span class="tp-label">UNIT</span>
+                <span class="tp-val gold">ADITYA_ADI</span>
+            </div>
+        </div>
+
+        <!-- Bottom HUD bar -->
+        <div class="hud-strip bottom-strip">
+            <div class="strip-left">
+                <span class="strip-tag">ADI / SYS</span>
+            </div>
+            <div class="strip-center">
+                <span class="strip-tag">SEQ 001 / 006 &nbsp;&nbsp; CYBERHACKER — MARK I</span>
+            </div>
+            <div class="strip-right">
+                <span class="strip-tag">SCROLL →</span>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="si-line"></div>
+            <div class="si-text">SCROLL</div>
+            <div class="si-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 02 — ABOUT (terminal)
+    ═══════════════════════════════════════ -->
+    <section id="about" class="section about-section">
+        <div class="sec-hud-bar">
+            <span class="shb-num">002</span>
+            <span class="shb-line"></span>
+            <span class="shb-title">UNIT — PROFILE</span>
+            <span class="shb-line"></span>
+        </div>
+
+        <div class="about-layout">
+            <!-- Left: big cinematic text -->
+            <div class="about-left reveal-left">
+                <div class="about-label">// WHO AM I</div>
+                <h2 class="about-heading">
+                    <span class="ah-small">I AM THE</span><br>
+                    <span class="ah-big gold">CYBER<br>HACKER</span>
+                </h2>
+                <div class="about-stats-row">
+                    <div class="asr-item">
+                        <div class="asr-val gold">01</div>
+                        <div class="asr-label">YR EXPERIENCE</div>
+                    </div>
+                    <div class="asr-div"></div>
+                    <div class="asr-item">
+                        <div class="asr-val gold">07+</div>
+                        <div class="asr-label">SKILLS</div>
+                    </div>
+                    <div class="asr-div"></div>
+                    <div class="asr-item">
+                        <div class="asr-val gold">∞</div>
+                        <div class="asr-label">CURIOSITY</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: 3D Model Container for second suit -->
+            <div class="about-right reveal-right" style="position: relative; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div class="about-3d-wrap" id="about3dWrap" style="width: 100%; height: 450px; position: relative; cursor: grab;">
+                    <!-- Loading state -->
+                    <div class="model-loading" id="aboutModelLoading" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9;">
+                        <div class="ml-ring"></div>
+                        <div class="ml-text">LOADING NWH SUIT...</div>
+                        <div class="ml-bar-wrap"><div class="ml-bar" id="aboutLoadBar"></div></div>
+                    </div>
+                </div>
+
+                <!-- Glassmorphism quote card below the 3D model -->
+                <div class="quote-card" style="position: relative; margin-top: 2rem; width: 100%; z-index: 10;">
+                    <img src="ironman.png" alt="Aditya" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--orange); position: absolute; top: -40px; right: 20px; box-shadow: 0 0 15px rgba(255,107,0,0.5); object-fit: cover; background: #000;">
+                    <div class="qc-corner tl"></div>
+                    <div class="qc-corner tr"></div>
+                    <div class="qc-corner bl"></div>
+                    <div class="qc-corner br"></div>
+                    <div class="qc-tag">[ TELEMETRY LINK — LIVE ]</div>
+                    <p class="qc-quote">"I am a BTech CSE student who is always curious about <span class="gold">cybersecurity</span> and <span class="gold">AI</span>. Interested in coding and learning new things. Also love to travel and explore the world."</p>
+                    <div class="qc-author">— Aditya, AMITY UNIVERSITY GWALIOR, 2025</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom strip -->
+        <div class="hud-strip bottom-strip static">
+            <div class="strip-left"><span class="strip-tag">ADI / SYS</span></div>
+            <div class="strip-center"><span class="strip-tag">SEQ 002 / 006 &nbsp;&nbsp; ABOUT_UNIT</span></div>
+            <div class="strip-right"><span class="strip-tag">SCROLL →</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 03 — SKILLS (arsenal)
+    ═══════════════════════════════════════ -->
+    <section id="skills" class="section skills-section">
+        <div class="sec-hud-bar">
+            <span class="shb-num">003</span>
+            <span class="shb-line"></span>
+            <span class="shb-title">ARSENAL — LOADED</span>
+            <span class="shb-line"></span>
+        </div>
+
+        <!-- Cinematic heading like reference -->
+        <div class="skills-heading-block">
+            <div class="shb-eyebrow">// CAPABILITIES SCAN</div>
+            <h2 class="skills-big-text">
+                <span class="sbt-white">AND I AM</span><br>
+                <span class="sbt-gold">UNSTOPPABLE</span>
+            </h2>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal-up" id="skill-pentesting">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">🔐</div>
+                <div class="sc-name">PENTESTING</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="78"></div></div>
+                    <span class="sc-pct gold">78%</span>
+                </div>
+                <div class="sc-tags"><span>Kali Linux</span><span>Metasploit</span><span>Nmap</span></div>
+            </div>
+
+            <div class="skill-card reveal-up delay1" id="skill-cpp">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">⚡</div>
+                <div class="sc-name">C++</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="75"></div></div>
+                    <span class="sc-pct gold">75%</span>
+                </div>
+                <div class="sc-tags"><span>OOP</span><span>STL</span><span>Algorithms</span></div>
+            </div>
+
+            <div class="skill-card reveal-up delay2" id="skill-dsa">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">🧠</div>
+                <div class="sc-name">DSA</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="70"></div></div>
+                    <span class="sc-pct gold">70%</span>
+                </div>
+                <div class="sc-tags"><span>Trees</span><span>Graphs</span><span>DP</span></div>
+            </div>
+
+            <div class="skill-card reveal-up delay3" id="skill-python">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">🐍</div>
+                <div class="sc-name">PYTHON</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="72"></div></div>
+                    <span class="sc-pct gold">72%</span>
+                </div>
+                <div class="sc-tags"><span>Scripting</span><span>Automation</span><span>AI/ML</span></div>
+            </div>
+
+            <div class="skill-card reveal-up delay1" id="skill-fullstack">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">🌐</div>
+                <div class="sc-name">FULL STACK</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="65"></div></div>
+                    <span class="sc-pct gold">65%</span>
+                </div>
+                <div class="sc-tags"><span>HTML/CSS</span><span>JS</span><span>React</span></div>
+            </div>
+
+            <div class="skill-card reveal-up delay2" id="skill-c">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">🔩</div>
+                <div class="sc-name">C LANGUAGE</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
+                    <span class="sc-pct gold">80%</span>
+                </div>
+                <div class="sc-tags"><span>Pointers</span><span>Memory</span><span>Systems</span></div>
+            </div>
+
+            <div class="skill-card reveal-up delay3" id="skill-hacking">
+                <div class="sc-corner tl"></div><div class="sc-corner tr"></div>
+                <div class="sc-corner bl"></div><div class="sc-corner br"></div>
+                <div class="sc-icon">💀</div>
+                <div class="sc-name">HACKING</div>
+                <div class="sc-bar-row">
+                    <div class="sc-bar-wrap"><div class="skill-bar" data-width="55"></div></div>
+                    <span class="sc-pct gold">55%</span>
+                </div>
+                <div class="sc-tags"><span>OSINT</span><span>Social Eng</span><span>Recon</span></div>
+            </div>
+
+        </div>
+
+        <div class="hud-strip bottom-strip static">
+            <div class="strip-left"><span class="strip-tag">ADI / SYS</span></div>
+            <div class="strip-center"><span class="strip-tag">SEQ 003 / 006 &nbsp;&nbsp; ARSENAL_LOADED</span></div>
+            <div class="strip-right"><span class="strip-tag">SCROLL →</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 04 — PROJECTS (real)
+    ═══════════════════════════════════════ -->
+    <section id="projects" class="section projects-section">
+        <div class="sec-hud-bar">
+            <span class="shb-num">004</span>
+            <span class="shb-line"></span>
+            <span class="shb-title">MISSION — LOG</span>
+            <span class="shb-line"></span>
+        </div>
+
+        <div class="proj-heading-block">
+            <div class="proj-eyebrow">// ACTIVE OPERATIONS</div>
+            <h2 class="proj-big-text"><span class="pbt-white">MISSION</span><br><span class="pbt-gold">FILES</span></h2>
+        </div>
+
+        <div class="proj-grid">
+
+            <div class="proj-card reveal-up" id="proj-scanner">
+                <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+                <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+                <div class="pc-badge">PYTHON</div>
+                <div class="pc-icon">🔍</div>
+                <h3 class="pc-title">Network Port Scanner</h3>
+                <p class="pc-desc">A multi-threaded Python port scanner using raw sockets. Detects open ports, banners and services on any target. Supports SYN, TCP and UDP scanning modes.</p>
+                <div class="pc-tags">
+                    <span>Python</span><span>Sockets</span><span>Networking</span><span>Threading</span>
+                </div>
+                <div class="pc-links">
+                    <a href="https://github.com/aditya-adi" target="_blank" class="pc-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        VIEW CODE
+                    </a>
+                </div>
+                <div class="pc-status online">OPERATIONAL</div>
+            </div>
+
+            <div class="proj-card reveal-up delay1" id="proj-passmanager">
+                <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+                <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+                <div class="pc-badge">C++</div>
+                <div class="pc-icon">🔐</div>
+                <h3 class="pc-title">CLI Password Manager</h3>
+                <p class="pc-desc">A command-line password manager written in C++ with AES-256 encryption. Stores credentials in an encrypted local vault with master-password protection.</p>
+                <div class="pc-tags">
+                    <span>C++</span><span>Encryption</span><span>CLI</span><span>Security</span>
+                </div>
+                <div class="pc-links">
+                    <a href="https://github.com/aditya-adi" target="_blank" class="pc-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        VIEW CODE
+                    </a>
+                </div>
+                <div class="pc-status online">OPERATIONAL</div>
+            </div>
+
+            <div class="proj-card reveal-up delay2" id="proj-cyberhud">
+                <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+                <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+                <div class="pc-badge">HTML/CSS/JS</div>
+                <div class="pc-icon">🌐</div>
+                <h3 class="pc-title">Cyberhacker Portfolio</h3>
+                <p class="pc-desc">This very portfolio — a cinematic Iron Man HUD-inspired personal site with Three.js 3D models, particle systems, animated boot sequence, and interactive terminal.</p>
+                <div class="pc-tags">
+                    <span>Three.js</span><span>CSS</span><span>JavaScript</span><span>WebGL</span>
+                </div>
+                <div class="pc-links">
+                    <a href="https://github.com/aditya-adi" target="_blank" class="pc-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        VIEW CODE
+                    </a>
+                    <a href="#" class="pc-link pc-link-live">↗ LIVE DEMO</a>
+                </div>
+                <div class="pc-status live">LIVE</div>
+            </div>
+
+        </div>
+
+        <!-- GitHub Stats Panel -->
+        <div class="github-stats-block reveal-up">
+            <div class="gsb-header">[ GITHUB — INTEL FEED ]</div>
+            <div class="gsb-inner">
+                <img src="https://github-readme-stats.vercel.app/api?username=aditya-adi&show_icons=true&theme=transparent&title_color=ff6b00&text_color=888&icon_color=ff6b00&border_color=ff6b0033&hide_border=false&bg_color=0a0a0f" alt="GitHub Stats" class="gsb-img" onerror="this.style.display='none'">
+                <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=aditya-adi&layout=compact&theme=transparent&title_color=ff6b00&text_color=888&border_color=ff6b0033&bg_color=0a0a0f" alt="Top Languages" class="gsb-img" onerror="this.style.display='none'">
+            </div>
+            <div class="gsb-note">// Update GitHub username in index.html to show real stats</div>
+        </div>
+
+        <div class="hud-strip bottom-strip static">
+            <div class="strip-left"><span class="strip-tag">ADI / SYS</span></div>
+            <div class="strip-center"><span class="strip-tag">SEQ 004 / 008 &nbsp;&nbsp; MISSION_LOG</span></div>
+            <div class="strip-right"><span class="strip-tag">SCROLL →</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 05 — CERTIFICATIONS TIMELINE
+    ═══════════════════════════════════════ -->
+    <section id="certifications" class="section certs-section">
+        <div class="sec-hud-bar">
+            <span class="shb-num">005</span>
+            <span class="shb-line"></span>
+            <span class="shb-title">CERTIFICATIONS — RECORD</span>
+            <span class="shb-line"></span>
+        </div>
+
+        <div class="certs-layout">
+            <div class="certs-left reveal-left">
+                <div class="certs-eyebrow">// CLEARANCE LEVELS</div>
+                <h2 class="certs-big-text">
+                    <span class="cbt-white">BATTLE</span><br>
+                    <span class="cbt-gold">TESTED</span>
+                </h2>
+                <p class="certs-flavor">Every cert is a mission completed.<br>Every challenge — a system breached.</p>
+                <!-- TryHackMe Badge -->
+                <div class="thm-badge-wrap">
+                    <div class="thm-badge-label">[ TRYHACKME — RANK ]</div>
+                    <a href="https://tryhackme.com/p/adityaadi" target="_blank">
+                        <img src="https://tryhackme-badges.s3.amazonaws.com/adityaadi.png" alt="TryHackMe Badge" class="thm-badge-img" onerror="this.parentElement.innerHTML='<div class=\'thm-placeholder\'>🛡️ TryHackMe<br><span>Profile: adityaadi</span></div>'">
+                    </a>
+                </div>
+            </div>
+
+            <div class="certs-right reveal-right">
+                <div class="cert-timeline">
+
+                    <div class="ct-item reveal-up">
+                        <div class="ct-dot"></div>
+                        <div class="ct-line"></div>
+                        <div class="ct-card">
+                            <div class="ctc-corner tl"></div><div class="ctc-corner tr"></div>
+                            <div class="ctc-badge ongoing">IN PROGRESS</div>
+                            <div class="ctc-icon">🎓</div>
+                            <div class="ctc-title">B.Tech CSE — Amity University</div>
+                            <div class="ctc-org">Amity University, Gwalior</div>
+                            <div class="ctc-date">2025 — 2029</div>
+                            <div class="ctc-tags"><span>Computer Science</span><span>Engineering</span></div>
+                        </div>
+                    </div>
+
+                    <div class="ct-item reveal-up delay1">
+                        <div class="ct-dot"></div>
+                        <div class="ct-line"></div>
+                        <div class="ct-card">
+                            <div class="ctc-corner tl"></div><div class="ctc-corner tr"></div>
+                            <div class="ctc-badge active">ACTIVE</div>
+                            <div class="ctc-icon">🛡️</div>
+                            <div class="ctc-title">TryHackMe — Pre-Security Path</div>
+                            <div class="ctc-org">TryHackMe Platform</div>
+                            <div class="ctc-date">2025 — Present</div>
+                            <div class="ctc-tags"><span>Networking</span><span>Linux</span><span>Web Security</span></div>
+                        </div>
+                    </div>
+
+                    <div class="ct-item reveal-up delay2">
+                        <div class="ct-dot"></div>
+                        <div class="ct-line"></div>
+                        <div class="ct-card">
+                            <div class="ctc-corner tl"></div><div class="ctc-corner tr"></div>
+                            <div class="ctc-badge active">ACTIVE</div>
+                            <div class="ctc-icon">🐍</div>
+                            <div class="ctc-title">Python for Cybersecurity</div>
+                            <div class="ctc-org">Self-Study / Online Courses</div>
+                            <div class="ctc-date">2025</div>
+                            <div class="ctc-tags"><span>Python</span><span>Automation</span><span>Scripting</span></div>
+                        </div>
+                    </div>
+
+                    <div class="ct-item reveal-up delay3">
+                        <div class="ct-dot"></div>
+                        <div class="ct-card">
+                            <div class="ctc-corner tl"></div><div class="ctc-corner tr"></div>
+                            <div class="ctc-badge planned">QUEUED</div>
+                            <div class="ctc-icon">💀</div>
+                            <div class="ctc-title">CEH — Certified Ethical Hacker</div>
+                            <div class="ctc-org">EC-Council</div>
+                            <div class="ctc-date">Target: 2026</div>
+                            <div class="ctc-tags"><span>Pentesting</span><span>Ethical Hacking</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-strip bottom-strip static">
+            <div class="strip-left"><span class="strip-tag">ADI / SYS</span></div>
+            <div class="strip-center"><span class="strip-tag">SEQ 005 / 008 &nbsp;&nbsp; CERTS_RECORD</span></div>
+            <div class="strip-right"><span class="strip-tag">SCROLL →</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 05 — EDUCATION (training)
+    ═══════════════════════════════════════ -->
+    <section id="education" class="section education-section">
+        <div class="sec-hud-bar">
+            <span class="shb-num">005</span>
+            <span class="shb-line"></span>
+            <span class="shb-title">TRAINING — RECORD</span>
+            <span class="shb-line"></span>
+        </div>
+
+        <!-- Cinematic two-column like reference -->
+        <div class="edu-layout">
+            <div class="edu-left reveal-left">
+                <div class="edu-eyebrow">// CURRENT DEPLOYMENT</div>
+                <h2 class="edu-big-text">
+                    <span class="ebt-white">YEAR</span><br>
+                    <span class="ebt-gold">ONE</span>
+                </h2>
+                <p class="edu-flavor">Training in progress. Skills compiling.<br>Mission: Graduate 2029.</p>
+
+                <!-- Iron Spiderman Model Container -->
+                <div class="edu-3d-wrap" id="edu3dWrap" style="width: 100%; height: 350px; position: relative; cursor: grab; margin-top: 2rem;">
+                    <div class="model-loading" id="eduModelLoading" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9;">
+                        <div class="ml-ring"></div>
+                        <div class="ml-text">LOADING IRON SPIDEY...</div>
+                        <div class="ml-bar-wrap"><div class="ml-bar" id="eduLoadBar"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="edu-right reveal-right">
+                <div class="edu-card">
+                    <div class="ec-corner tl"></div><div class="ec-corner tr"></div>
+                    <div class="ec-corner bl"></div><div class="ec-corner br"></div>
+                    <div class="ec-badge active">ACTIVE</div>
+                    <div class="ec-tag">[ TRAINING — RECORD ]</div>
+                    <div class="ec-icon">🎓</div>
+                    <div class="ec-degree">B.Tech — Computer Science & Engineering</div>
+                    <div class="ec-institution">Amity University, Gwalior</div>
+                    <div class="ec-year">
+                        <span class="ecy-tag gold">2025 — 2029</span>
+                        <span class="ecy-note">1st Year (Currently Pursuing)</span>
+                    </div>
+                    <div class="ec-subjects">
+                        <span>Cybersecurity</span>
+                        <span>AI &amp; ML</span>
+                        <span>Data Structures</span>
+                        <span>Systems Programming</span>
+                    </div>
+                </div>
+
+                <!-- Telemetry readout -->
+                <div class="edu-telemetry">
+                    <div class="et-row"><span class="et-l">FLIGHT CEILING</span><span class="et-r gold">72.8 km</span></div>
+                    <div class="et-row"><span class="et-l">RESPONSE TIME</span><span class="et-r gold">0.018 s</span></div>
+                    <div class="et-row"><span class="et-l">ARC OUTPUT</span><span class="et-r gold">3.4 GJ/s</span></div>
+                    <div class="et-row"><span class="et-l">SUIT INTEGRITY</span><span class="et-r gold">99.2%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-strip bottom-strip static">
+            <div class="strip-left"><span class="strip-tag">ADI / SYS</span></div>
+            <div class="strip-center"><span class="strip-tag">SEQ 005 / 006 &nbsp;&nbsp; TRAINING_RECORD</span></div>
+            <div class="strip-right"><span class="strip-tag">SCROLL →</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SECTION 06 — CONTACT
+    ═══════════════════════════════════════ -->
+    <section id="contact" class="section contact-section">
+        <div class="sec-hud-bar">
+            <span class="shb-num">006</span>
+            <span class="shb-line"></span>
+            <span class="shb-title">OPEN — CHANNEL</span>
+            <span class="shb-line"></span>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-left reveal-left">
+                <div class="contact-eyebrow">// ESTABLISH UPLINK</div>
+                <h2 class="contact-big">
+                    <span class="cb-white">LET'S</span><br>
+                    <span class="cb-gold">CONNECT</span>
+                </h2>
+                <p class="contact-desc">Drop a message. Open a channel. Let's build something.<br>Always up for cybersecurity talk, AI discussion, or just vibing. 🤙</p>
+
+                <div class="contact-links">
+                    <a href="mailto:aditya06.kv@gmail.com" class="contact-link-item" id="link-email">
+                        <div class="cli-icon">📧</div>
+                        <div class="cli-info">
+                            <div class="cli-label">EMAIL</div>
+                            <div class="cli-val">aditya06.kv@gmail.com</div>
+                        </div>
+                        <div class="cli-arrow">→</div>
+                    </a>
+                    <a href="https://instagram.com/adityaa_a5" target="_blank" class="contact-link-item" id="link-instagram">
+                        <div class="cli-icon">📸</div>
+                        <div class="cli-info">
+                            <div class="cli-label">INSTAGRAM</div>
+                            <div class="cli-val">@adityaa_a5</div>
+                        </div>
+                        <div class="cli-arrow">→</div>
+                    </a>
+                    <a href="https://github.com/aditya-adi" target="_blank" class="contact-link-item" id="link-github">
+                        <div class="cli-icon">💻</div>
+                        <div class="cli-info">
+                            <div class="cli-label">GITHUB</div>
+                            <div class="cli-val">github.com/aditya-adi</div>
+                        </div>
+                        <div class="cli-arrow">→</div>
+                    </a>
+                    <a href="https://tryhackme.com/p/adityaadi" target="_blank" class="contact-link-item" id="link-tryhackme">
+                        <div class="cli-icon">🛡️</div>
+                        <div class="cli-info">
+                            <div class="cli-label">TRYHACKME</div>
+                            <div class="cli-val">adityaadi</div>
+                        </div>
+                        <div class="cli-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-right reveal-right">
+                <div class="hud-form-wrap">
+                    <div class="hfw-corner tl"></div><div class="hfw-corner tr"></div>
+                    <div class="hfw-corner bl"></div><div class="hfw-corner br"></div>
+                    <div class="hfw-tag">[ TRANSMISSION — FORM ]</div>
+                    <form class="hud-form" id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">SENDER_ID</label>
+                            <input type="text" id="contact-name" name="from_name" class="form-input" placeholder="Your name..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-email">RETURN_ADDRESS</label>
+                            <input type="email" id="contact-email" name="reply_to" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-msg">MESSAGE_PAYLOAD</label>
+                            <textarea id="contact-msg" name="message" class="form-input form-textarea" placeholder="Transmit your message..." required></textarea>
+                        </div>
+                        <div id="form-status" class="form-status-msg" style="display:none"></div>
+                        <button type="submit" class="btn-stark primary full-width" id="btn-send">
+                            TRANSMIT MESSAGE →
+                        </button>
+                        <div class="form-emailjs-note">Powered by EmailJS — <a href="https://www.emailjs.com" target="_blank">setup guide</a> · Add your Service ID in script.js</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-strip bottom-strip static">
+            <div class="strip-left"><span class="strip-tag">ADI / SYS</span></div>
+            <div class="strip-center"><span class="strip-tag">SEQ 008 / 008 &nbsp;&nbsp; CHANNEL_OPEN</span></div>
+            <div class="strip-right"><span class="strip-tag">END OF ARCHIVE</span></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="stark-footer">
+        <div class="sf-line"></div>
+        <div class="sf-inner">
+            <span class="sf-brand">ADITYA <span class="gold">// CYBERHACKER</span></span>
+            <span class="sf-copy">© 2025 — ALL SYSTEMS OPERATIONAL</span>
+            <span class="sf-loc">📍 GWALIOR, IN</span>
+        </div>
+        <!-- 3D model credit (required by CC-BY-4.0) -->
+        <div class="sf-credit">
+            3D models: <a href="https://sketchfab.com/3d-models/spiderman-ps5-advance-20-suite-7e2a55a5fa814709ada1e181ccb751b4" target="_blank" rel="noopener">PS5</a> by vfxwithprince,
+            <a href="https://sketchfab.com/3d-models/spiderman-no-way-home-rigged-6feb8a2c781d427fa26ba3664459115a" target="_blank" rel="noopener">NWH</a> by defaultmaster36,<br>
+            <a href="https://sketchfab.com/3d-models/spiderman-2099-e64be97744244b7db8bf039bdbc85d49" target="_blank" rel="noopener">2099</a> by realism, &amp; 
+            <a href="https://sketchfab.com/3d-models/iron-spidermantexturedrigged-154e767fc6f64c9095a090fabf842692" target="_blank" rel="noopener">Iron Spiderman</a> by CAPTAAINR — CC-BY-4.0
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <!-- ═══════════════════════════════════════
+         SUIT THEME SWITCHER
+    ═══════════════════════════════════════ -->
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch suit theme" title="Switch Suit Theme">
+            <span class="tsb-icon">🎨</span>
+            <span class="tsb-label">SUIT</span>
+        </button>
+        <div class="theme-panel" id="themePanel">
+            <div class="tp-title">[ SELECT SUIT ]</div>
+            <button class="theme-opt active" data-theme="mark1" id="theme-mark1">
+                <span class="to-dot" style="background:#ff6b00"></span>MARK I — ORANGE
+            </button>
+            <button class="theme-opt" data-theme="stealth" id="theme-stealth">
+                <span class="to-dot" style="background:#00d4ff"></span>STEALTH — CYAN
+            </button>
+            <button class="theme-opt" data-theme="hacker" id="theme-hacker">
+                <span class="to-dot" style="background:#00ff88"></span>HACKER — GREEN
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         HACKER TERMINAL
+    ═══════════════════════════════════════ -->
+    <div class="hud-terminal" id="hudTerminal">
+        <div class="ht-header" id="htHeader">
+            <span class="ht-title">[ ADI-SYS TERMINAL ]</span>
+            <div class="ht-header-btns">
+                <button class="ht-min-btn" id="htMinBtn" title="Minimize">—</button>
+                <button class="ht-close-btn" id="htCloseBtn" title="Close">✕</button>
+            </div>
+        </div>
+        <div class="ht-body" id="htBody">
+            <div class="ht-output" id="htOutput"></div>
+            <div class="ht-input-row">
+                <span class="ht-prompt">ADI@SYS:~$</span>
+                <input type="text" class="ht-input" id="htInput" placeholder="type 'help' to begin..." autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+    </div>
+    <button class="terminal-fab" id="terminalFab" title="Open Terminal">⌨</button>
+    <button class="sound-btn" id="soundBtn" title="Toggle HUD Sounds">🔊</button>
+
+    <!-- Cursor Trail Canvas -->
+    <canvas id="cursorTrailCanvas" class="cursor-trail-canvas"></canvas>
+
+    <!-- Custom Right-Click Context Menu -->
+    <div class="hud-context-menu" id="hudContextMenu">
+        <div class="hcm-header">[ ADI/SYS — CONTEXT ]</div>
+        <button class="hcm-item" id="ctx-terminal">  ⌨  Open Terminal</button>
+        <button class="hcm-item" id="ctx-theme">  🎨  Switch Theme</button>
+        <button class="hcm-item" id="ctx-cv">  ⬇  Download CV</button>
+        <button class="hcm-item" id="ctx-top">  ↑  Back to Top</button>
+        <div class="hcm-divider"></div>
+        <button class="hcm-item" id="ctx-source" onclick="window.open('https://github.com/aditya-adi','_blank')">  💻  View Source</button>
+        <button class="hcm-item" id="ctx-contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">  📧  Contact Aditya</button>
+    </div>
+
+    <!-- Keyboard Shortcuts Panel -->
+    <div class="kbd-panel" id="kbdPanel">
+        <div class="kp-header">
+            <span>[ KEYBOARD SHORTCUTS ]</span>
+            <button class="kp-close" id="kpClose">✕</button>
+        </div>
+        <div class="kp-grid">
+            <div class="kp-item"><kbd>?</kbd><span>Show/Hide this panel</span></div>
+            <div class="kp-item"><kbd>T</kbd><span>Toggle Terminal</span></div>
+            <div class="kp-item"><kbd>S</kbd><span>Toggle Sound</span></div>
+            <div class="kp-item"><kbd>1</kbd><span>Go to Hero</span></div>
+            <div class="kp-item"><kbd>2</kbd><span>Go to About</span></div>
+            <div class="kp-item"><kbd>3</kbd><span>Go to Arsenal</span></div>
+            <div class="kp-item"><kbd>4</kbd><span>Go to Projects</span></div>
+            <div class="kp-item"><kbd>5</kbd><span>Go to Certs</span></div>
+            <div class="kp-item"><kbd>6</kbd><span>Go to Training</span></div>
+            <div class="kp-item"><kbd>7</kbd><span>Go to Contact</span></div>
+            <div class="kp-item"><kbd>↑↑↓↓←→←→BA</kbd><span>??? Secret Mode</span></div>
+        </div>
+        <div class="kp-hint">Press <kbd>Esc</kbd> or <kbd>?</kbd> to close</div>
+    </div>
+
+    <!-- Konami / Secret Mode Overlay -->
+    <div class="konami-overlay" id="konamiOverlay">
+        <canvas id="konamiCanvas"></canvas>
+        <div class="konami-msg" id="konamiMsg">
+            <div class="km-title">STEALTH MODE ACTIVATED</div>
+            <div class="km-sub">// You found the secret. You're a real hacker.</div>
+            <button class="km-close" id="konamiClose">CLOSE SEQUENCE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
